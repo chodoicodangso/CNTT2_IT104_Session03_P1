@@ -6,23 +6,17 @@
 | 2 | `POST /xac-nhan` | (không có) | `ho_ten=Đào Minh Khuê`, `muc_dich=vay_von` |
 | 3 | `GET /gop-y` | `email=khue@example.com`, `noi_dung=Phòng chờ thiếu ghế` | (không có) |
 
-## 2. Chỉ ra dữ liệu đã gõ hoặc đã chọn mà không được gửi, giải thích bằng mã.
+## 2. Dữ liệu không được gửi và giải thích bằng mã
 
-- **Dữ liệu đã gõ không được gửi — Lớp (`CNTT2`) ở Biểu mẫu 2:**
-  ```html
-  <label for="xn-lop">Lớp</label>
-  <input type="text" id="xn-lop">
-  ```
-  Thẻ `<input>` thiếu thuộc tính `name` (ví dụ `name="lop"`). Trình duyệt chỉ gửi các trường có `name`, nên giá trị `CNTT2` bị bỏ qua (gây lỗi thiếu lớp trên giấy xác nhận).
-- **Lựa chọn không được gửi / khác chữ hiển thị:**
-  - Biểu mẫu 2: checkbox `Kèm bản tiếng Anh` (`name="ban_in"`) không đánh dấu và radio `Đăng ký tạm trú` (`id="tam-tru"`) không chọn nên trình duyệt không gửi.
-  - Biểu mẫu 1: `<option value="hk2">Học kỳ 2</option>` gửi giá trị `value` là `hk2`, không gửi chữ `Học kỳ 2`.
+- **Lớp (`CNTT2`) ở Biểu mẫu 2:** `<input type="text" id="xn-lop">` thiếu thuộc tính `name` (ví dụ `name="lop"`), nên trình duyệt không gửi trường này.
+- **Lựa chọn không tích/không chọn ở Biểu mẫu 2:** `<input type="checkbox" id="ban-tieng-anh" name="ban_in" value="tieng_anh">` không đánh dấu và `<input type="radio" id="tam-tru" name="muc_dich" value="tam_tru">` không chọn nên không gửi.
+- *(Biểu mẫu 1: chọn `Học kỳ 2` nhưng gửi giá trị `value` là `hk2` trong `<option value="hk2">Học kỳ 2</option>`.)*
 
 ## 3. Đánh giá phương thức của từng biểu mẫu
 
-- **Biểu mẫu 1 (Tra điểm rèn luyện): Giữ `GET`.** Đây là thao tác tra cứu, chỉ đọc dữ liệu và không chứa thông tin nhạy cảm; dùng `GET` tiện tải lại hoặc lưu dấu trang.
-- **Biểu mẫu 2 (Xin giấy xác nhận): Giữ `POST`.** Đây là yêu cầu tạo/xử lý hồ sơ mới và có thông tin cá nhân, dùng `POST` để tránh lộ dữ liệu trên URL và tránh gửi lặp khi tải lại trang.
-- **Biểu mẫu 3 (Góp ý): Đổi từ `GET` sang `POST`.** Gửi góp ý là hành động gửi dữ liệu mới (không phải tra cứu) và có chứa `email` cùng nội dung dài (`maxlength="300"`). Đổi sang `POST` để dữ liệu nằm trong thân yêu cầu, tránh lộ thư điện tử trên thanh địa chỉ và lịch sử trình duyệt ở máy công cộng.
+- **Biểu mẫu 1: Giữ `GET`** — thao tác tra cứu, dữ liệu không nhạy cảm, tiện tải lại/lưu trang.
+- **Biểu mẫu 2: Giữ `POST`** — tạo yêu cầu mới và có thông tin cá nhân, tránh lộ trên URL hay gửi lặp khi tải lại.
+- **Biểu mẫu 3: Đổi `GET` → `POST`** — gửi góp ý mới (không phải tra cứu), có `email` và nội dung dài (`maxlength="300"`); dùng `POST` để không lộ thư điện tử trên URL và lịch sử trình duyệt.
 
 ## 4. Kết quả tự kiểm trên trình duyệt (Biểu mẫu 1 và 3)
 
